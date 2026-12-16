@@ -1,0 +1,218 @@
+/* 1. Isolate wallpaper & MP4 background on a static GPU layer */
+html,
+body {
+  background-color: #090b10 !important;
+  background-image: none !important;
+}
+
+body::before,
+#custom-discord-video-bg {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  transform: translateZ(0);
+  contain: paint;
+}
+
+body::before {
+  background-image: var(--custom-wallpaper, none);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+#custom-discord-video-bg {
+  object-fit: cover;
+}
+
+/* Keep Discord's root transparent so the background layer shows through */
+#app-mount {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 2. High-specificity theme variables (updated live by popup.js) */
+html.visual-refresh,
+html[class*="theme-"],
+:root[class*="theme-"],
+body .theme-dark,
+body .theme-darker,
+body .theme-midnight {
+  --custom-accent: #e9a4e7;
+  --custom-accent-rgb: 233, 164, 231;
+  --custom-wallpaper: none;
+  --glass-opacity: 0.65;
+  --glass-blur: 8px;
+
+  /* Transparent base layers */
+  --bg-overlay-app-frame: transparent !important;
+  --background-base-lowest: transparent !important;
+  --background-base-lower: rgba(13, 17, 23, var(--glass-opacity)) !important;
+  --background-base-low: rgba(22, 27, 34, min(0.96, calc(var(--glass-opacity) + 0.04))) !important;
+  --bg-base-primary: rgba(13, 17, 23, var(--glass-opacity)) !important;
+  --bg-base-secondary: rgba(22, 27, 34, min(0.96, calc(var(--glass-opacity) + 0.04))) !important;
+  --bg-base-tertiary: transparent !important;
+  --chat-background-default: transparent !important;
+  --home-background: transparent !important;
+
+  /* Legacy fallbacks */
+  --background-primary: rgba(13, 17, 23, var(--glass-opacity)) !important;
+  --background-secondary: rgba(22, 27, 34, min(0.96, calc(var(--glass-opacity) + 0.04))) !important;
+  --background-tertiary: transparent !important;
+  --channeltextarea-background: rgba(22, 27, 34, min(0.96, calc(var(--glass-opacity) + 0.14))) !important;
+
+  /* Elevated cards, embeds & code blocks */
+  --background-surface-high: rgba(22, 27, 34, min(0.98, calc(var(--glass-opacity) + 0.18))) !important;
+  --background-surface-higher: rgba(33, 38, 45, min(0.98, calc(var(--glass-opacity) + 0.24))) !important;
+  --background-surface-highest: rgba(45, 51, 59, min(0.98, calc(var(--glass-opacity) + 0.28))) !important;
+
+  /* Text, mentions & dynamic accent */
+  --text-default: #e6edf3 !important;
+  --text-muted: #9da7b3 !important;
+  --text-link: var(--custom-accent) !important;
+  --text-brand: var(--custom-accent) !important;
+  --brand-500: var(--custom-accent) !important;
+  --brand-560: var(--custom-accent) !important;
+  --control-primary-background-default: var(--custom-accent) !important;
+  --mention-foreground: var(--custom-accent) !important;
+  --mention-background: rgba(var(--custom-accent-rgb), 0.22) !important;
+  --background-mentioned: rgba(var(--custom-accent-rgb), 0.12) !important;
+  --background-mentioned-hover: rgba(var(--custom-accent-rgb), 0.18) !important;
+  --background-message-hover: rgba(var(--custom-accent-rgb), 0.06) !important;
+
+  /* Scrollbars */
+  --scrollbar-auto-thumb: rgba(255, 255, 255, 0.22) !important;
+  --scrollbar-auto-track: transparent !important;
+  --scrollbar-thin-thumb: rgba(255, 255, 255, 0.22) !important;
+  --scrollbar-thin-track: transparent !important;
+}
+
+/* 3. Transparent structural wrappers */
+[class*="appMount_"],
+[class*="app_"],
+[class*="bg_"],
+[class*="layers_"],
+[class*="layer_"],
+[class*="baseLayer_"],
+[class*="base_"],
+[class*="page_"],
+[class*="content_"],
+[class*="chat_"],
+[class*="scroller_"],
+[class*="members_"],
+[class*="sidebar_"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+[class*="bar_"][class*="systemBar_"],
+[class*="base_"] > [class*="bar_"] {
+  background: transparent !important;
+  border-bottom: none !important;
+}
+
+/* 4. Edge-to-Edge Translucent Glass Panels (including DM & Friends sidebar) */
+[class*="wrapper_"][class*="guilds_"] {
+  background: rgba(9, 11, 16, calc(var(--glass-opacity) * 0.85)) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+  contain: layout style !important;
+}
+
+[class*="sidebarList_"],
+nav[class*="privateChannels_"],
+[class*="privateChannels_"] {
+  background: rgba(22, 27, 34, var(--glass-opacity)) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+  contain: layout style !important;
+}
+
+/* Ensure DM list inner scroller & search header stay transparent over the glass sidebar */
+[class*="privateChannels_"] [class*="scroller_"],
+[class*="privateChannels_"] [class*="searchBar_"] {
+  background: transparent !important;
+}
+
+[class*="privateChannels_"] [class*="searchBarComponent_"] {
+  background: rgba(9, 11, 16, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+[class*="panels_"] {
+  background: rgba(16, 20, 26, min(0.98, calc(var(--glass-opacity) + 0.14))) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  contain: layout style !important;
+}
+
+[class*="chatContent_"],
+[class*="tabBody_"] {
+  min-width: 0 !important;
+  background: rgba(13, 17, 23, var(--glass-opacity)) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  contain: layout paint style !important;
+}
+
+[class*="title_"][class*="container_"],
+[class*="subtitleContainer_"] {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+[class*="membersWrap_"],
+[class*="nowPlayingColumn_"] {
+  min-width: 0 !important;
+  background: rgba(22, 27, 34, var(--glass-opacity)) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.06) !important;
+  contain: layout paint style !important;
+}
+
+/* 5. Server & Chat Mentions Highlighting */
+.mention,
+[class*="mention_"],
+[class*="roleMention_"],
+[class*="wrapper_"][class*="interactive_"] {
+  color: var(--custom-accent) !important;
+  background: rgba(var(--custom-accent-rgb), 0.22) !important;
+  border-radius: 4px !important;
+  padding: 0 4px !important;
+  font-weight: 500 !important;
+}
+
+.mention:hover,
+[class*="mention_"]:hover,
+[class*="roleMention_"]:hover,
+[class*="wrapper_"][class*="interactive_"]:hover {
+  color: #ffffff !important;
+  background: rgba(var(--custom-accent-rgb), 0.45) !important;
+}
+
+/* Full message row highlight when you are mentioned */
+[class*="mentioned_"] {
+  background: rgba(var(--custom-accent-rgb), 0.12) !important;
+  border-left: 2px solid var(--custom-accent) !important;
+}
+
+[class*="mentioned_"]:hover {
+  background: rgba(var(--custom-accent-rgb), 0.18) !important;
+}
+
+/* 6. Floating Popouts, Menus & Modals */
+[class*="popout_"],
+[class*="menu_"],
+[class*="modal_"],
+[class*="userPopoutOuter_"] {
+  border-radius: 12px !important;
+  background: rgba(13, 17, 23, min(0.96, calc(var(--glass-opacity) + 0.22))) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  border: 1px solid rgba(var(--custom-accent-rgb), 0.25) !important;
+}

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Glassmorphism Theme for Discord",
+  "version": "1.5.0",
+  "description": "Optimized glassmorphism theme for Discord Web with live accent colors, blur sliders, Image/MP4/WebM backgrounds, and JSON presets.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "unlimitedStorage", "scripting"],
+  "host_permissions": ["*://*.discord.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Glassmorphism Theme for Discord",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["wallpapers/*"],
+      "matches": ["*://*.discord.com/*"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
