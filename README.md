@@ -24,7 +24,7 @@ A lightweight, Manifest V3 browser extension that transforms **Discord Web** (`d
 
 1. **Download or clone** this repository:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/my-discord-theme.git
+   git clone https://github.com/justyadav/frost-for-discord.git
    ```
    *(Or download the ZIP from GitHub and extract it to a permanent folder.)*
 
