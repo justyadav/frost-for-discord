@@ -294,10 +294,7 @@ function renderPresetsDropdown() {
   for (const preset of state.presets) {
     const opt = document.createElement("option");
     opt.value = preset.id;
-    const val = preset.wallpaperDataUrl || "";
-    const isMotion = val.startsWith("data:video/");
-    const badge = isMotion ? " 🎬" : preset.wallpaperName ? " 🖼️" : "";
-    opt.textContent = `${preset.name}${badge}`;
+    opt.textContent = preset.name;
     if (preset.id === state.activePresetId) {
       opt.selected = true;
     }
